@@ -19,6 +19,7 @@
   --red-100: #ffe0e0;
   --red-200: #ffc2c2;
   --red-300: #ff9797;
+  --red-600: #c62828;
   --red-800: #8e1515;
   --red-950: #400909;
 
@@ -38,12 +39,17 @@
     
   --gray-100: #f5f5f5;
   --gray-200: #eeeeee;
+  --gray-400: #bdbdbd;
   --gray-600: #757575;
   --gray-700: #616161;
   --gray-950: #121212;
   --white: #ffffff;
   --size-8: 8px;
+  --size-4: 4px;
+  --size-12: 12px;
+  --size-14: 14px;
   --size-16: 16px;
+  --size-20: 20px;
   --size-24: 24px;
   --size-32: 32px;
   --size-40: 40px;
@@ -67,6 +73,7 @@
   --color-text-disabled: var(--gray-600);
   --font-family-body: 'RF Dewi', sans-serif;
   --font-weight-button: 600;
+  --button-padding-bottom: 2px;
   /* Danger */
 --color-action-danger-default: var(--red-100);
 --color-action-danger-hover: var(--red-200);
@@ -87,4 +94,67 @@
 --color-action-success-active: var(--green-300);
 --color-text-on-success: var(--green-800);
 --color-text-on-success-active: var(--green-950);
+
+/* Text Field: semantics → component tokens. */
+  --color-border-default: var(--gray-500);
+  --color-border-focus: var(--purple-600);
+  --color-border-error: var(--red-600);
+  --color-border-disabled: var(--gray-400);
+  --color-text-danger: var(--red-600);
+  --font-family-fields: var(--font-family-body);
+  --field-background: var(--color-surface-primary);
+  --field-background-disabled: var(--color-surface-secondary);
+  --field-background-readonly: var(--color-surface-secondary);
+  --field-text: var(--color-text-primary);
+  --field-placeholder: var(--gray-700);
+  --field-text-disabled: var(--gray-600);
+  --field-border: var(--color-border-default);
+  --field-border-focus: var(--color-border-focus);
+  --field-border-error: var(--color-border-error);
+  --field-border-disabled: var(--color-border-disabled);
+  --field-text-error: var(--color-text-danger);
+  --field-padding-x: var(--size-8);
+  --field-label-gap: var(--size-4);
+  --field-helper-gap: var(--size-4);
+  --field-radius: var(--size-8);
+
+  /* Tabs: semantic → component tokens. */
+  --tabs-text: var(--color-text-secondary);
+  --tabs-text-hover: var(--color-text-primary);
+  --tabs-text-active: var(--purple-800);
+  --tabs-text-disabled: var(--color-text-disabled);
+  --tabs-indicator: var(--color-action-primary-default);
+  --tabs-surface-hover: var(--color-surface-secondary);
+  --tabs-surface-active: var(--color-action-secondary-default);
+  --tabs-focus: var(--color-border-focus);
+
+  /* Selection controls: semantic → component tokens. */
+  --selection-border: var(--color-border-default);
+  --selection-border-hover: var(--color-action-primary-default);
+  --selection-selected: var(--color-action-primary-default);
+  --selection-selected-hover: var(--color-action-primary-hover);
+  --selection-disabled: var(--color-surface-disabled);
+  --selection-track-off: var(--color-surface-tertiary);
+  --selection-on-selected: var(--color-text-on-color);
+  --selection-label: var(--color-text-primary);
+  --selection-helper: var(--color-text-secondary);
+  --selection-text-disabled: var(--color-text-disabled);
+  --selection-error: var(--color-border-error);
+  --selection-focus: var(--color-border-focus);
+
+  /* Dropdown: semantics → component tokens. */
+  --dropdown-background: var(--color-surface-primary);
+  --dropdown-background-hover: var(--color-surface-secondary);
+  --dropdown-background-disabled: var(--color-surface-secondary);
+  --dropdown-text: var(--color-text-primary);
+  --dropdown-placeholder: var(--color-text-secondary);
+  --dropdown-text-disabled: var(--color-text-disabled);
+  --dropdown-border: var(--color-border-default);
+  --dropdown-border-hover: var(--gray-700);
+  --dropdown-border-focus: var(--color-border-focus);
+  --dropdown-border-error: var(--color-border-error);
+  --dropdown-label-gap: var(--size-4);
+  --dropdown-helper-gap: var(--size-4);
+  --dropdown-padding-x: var(--size-8);
+  --dropdown-radius: var(--size-8);
 }

@@ -1,0 +1,63 @@
+@font-face {
+  font-family: 'RF Dewi';
+  src: url('/fonts/RFDewi-Semibold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'RF Dewi Expanded';
+  src: url('/fonts/RFDewiExpanded-Ultrabold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --font-family-heading: 'RF Dewi Expanded', sans-serif;
+  --font-weight-heading: 750;
+  --type-h1-font-size: var(--size-48);
+  --type-h1-line-height: var(--size-48);
+  --type-h2-font-size: var(--size-40);
+  --type-h2-line-height: var(--size-40);
+  --type-h3-font-size: var(--size-32);
+  --type-h3-line-height: var(--size-32);
+  --type-h4-font-size: var(--size-24);
+  --type-h4-line-height: var(--size-24);
+  --type-h5-font-size: var(--size-20);
+  --type-h5-line-height: var(--size-20);
+  --type-h6-font-size: var(--size-16);
+  --type-h6-line-height: var(--size-16);
+  --paragraph-l-font-size: var(--size-20);
+  --paragraph-l-line-height: var(--size-28);
+  --paragraph-m-font-size: var(--size-16);
+  --paragraph-m-line-height: var(--size-24);
+  --paragraph-s-font-size: var(--size-14);
+  --paragraph-s-line-height: var(--size-20);
+  --caption-font-size: var(--size-12);
+  --caption-line-height: var(--size-20);
+  --overline-s-font-size: var(--size-12);
+  --overline-s-line-height: var(--size-16);
+  --overline-s-letter-spacing: .96px;
+  --overline-m-font-size: var(--size-14);
+  --overline-m-line-height: var(--size-20);
+  --overline-m-letter-spacing: 1.12px;
+}
+.ds-h1, .ds-h2, .ds-h3, .ds-h4, .ds-h5, .ds-h6 {
+  margin: 0;
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-heading);
+  letter-spacing: 0;
+}
+.ds-h1 { font-size: var(--type-h1-font-size); line-height: var(--type-h1-line-height); }
+.ds-h2 { font-size: var(--type-h2-font-size); line-height: var(--type-h2-line-height); }
+.ds-h3 { font-size: var(--type-h3-font-size); line-height: var(--type-h3-line-height); }
+.ds-h4 { font-size: var(--type-h4-font-size); line-height: var(--type-h4-line-height); }
+.ds-h5 { font-size: var(--type-h5-font-size); line-height: var(--type-h5-line-height); }
+.ds-h6 { font-size: var(--type-h6-font-size); line-height: var(--type-h6-line-height); }
+.ds-paragraph-l, .ds-paragraph-m, .ds-paragraph-s, .ds-caption, .ds-overline-s, .ds-overline-m { margin: 0; font-family: var(--font-family-body); font-weight: 400; }
+.ds-paragraph-l { font-size: var(--paragraph-l-font-size); line-height: var(--paragraph-l-line-height); }
+.ds-paragraph-m { font-size: var(--paragraph-m-font-size); line-height: var(--paragraph-m-line-height); }
+.ds-paragraph-s { font-size: var(--paragraph-s-font-size); line-height: var(--paragraph-s-line-height); }
+.ds-caption { font-size: var(--caption-font-size); line-height: var(--caption-line-height); }
+.ds-overline-s { font-size: var(--overline-s-font-size); line-height: var(--overline-s-line-height); letter-spacing: var(--overline-s-letter-spacing); text-transform: uppercase; }
+.ds-overline-m { font-size: var(--overline-m-font-size); line-height: var(--overline-m-line-height); letter-spacing: var(--overline-m-letter-spacing); text-transform: uppercase; }

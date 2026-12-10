@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes } from 'react';
+import { Icon, type IconName, type IconSize } from './Icon';
 import './button.css';
 
 export type ButtonVariant =
@@ -14,15 +15,21 @@ export type ButtonSize = 's' | 'm' | 'l';
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;
   size?: ButtonSize;
+  leftIcon?: IconName;
+  rightIcon?: IconName;
 };
+
+const iconSizeByButtonSize: Record<ButtonSize, IconSize> = { s: 16, m: 20, l: 24 };
 
 export function Button({
   variant = 'primary', size = 'm', type = 'button',
-  className = '', children, ...props
+  leftIcon, rightIcon, className = '', children, ...props
 }: ButtonProps) {
   return (
     <button type={type} className={`button ${className}`} data-variant={variant} data-size={size} {...props}>
-      {children}
+      {leftIcon && <Icon className="button__icon" name={leftIcon} size={iconSizeByButtonSize[size]} />}
+      <span className="button__label">{children}</span>
+      {rightIcon && <Icon className="button__icon" name={rightIcon} size={iconSizeByButtonSize[size]} />}
     </button>
   );
 }

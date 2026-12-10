@@ -34,7 +34,8 @@
 .button:active:not(:disabled) { background: var(--button-active); color: var(--button-active-text); }
 .button:focus-visible { outline: 2px solid var(--color-action-primary-default); outline-offset: 3px; }
 .button:disabled { background: var(--color-surface-disabled); color: var(--color-text-disabled); cursor: not-allowed; }
-@media (prefers-reduced-motion: reduce) { .button { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .button { transition: none; } 
+}
 .button[data-variant='danger'] {
   --button-bg: var(--color-action-danger-default);
   --button-hover: var(--color-action-danger-hover);
@@ -57,4 +58,10 @@
   --button-active: var(--color-action-success-active);
   --button-text: var(--color-text-on-success);
   --button-active-text: var(--color-text-on-success-active);
+}
+.button__icon { display: block; flex: none; }
+.button__label {
+  display: inline-flex;
+  align-items: center;
+  padding-bottom: var(--button-padding-bottom);
 }

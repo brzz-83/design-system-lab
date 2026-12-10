@@ -1,0 +1,90 @@
+.selection {
+  display: inline-grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--size-8);
+  align-items: start;
+  color: var(--selection-label);
+  font-family: var(--font-family-body);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.selection__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.selection__control {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-20);
+  height: var(--size-20);
+  margin-top: 2px;
+  border: 1px solid var(--selection-border);
+  background: var(--color-surface-primary);
+  color: var(--selection-on-selected);
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.selection--checkbox .selection__control { border-radius: var(--size-4); }
+.selection--radio .selection__control { border-radius: 50%; }
+.selection--switch .selection__control {
+  width: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--selection-track-off);
+  justify-content: flex-start;
+  padding: 2px;
+}
+
+.selection__content { display: grid; gap: var(--size-4); }
+.selection__label { font: 400 var(--size-16)/var(--size-24) var(--font-family-body); }
+.selection__helper { color: var(--selection-helper); font: 400 var(--size-12)/var(--size-16) var(--font-family-body); }
+.selection__mark { display: none; }
+.selection__dot { width: var(--size-8); height: var(--size-8); border-radius: 50%; background: var(--selection-on-selected); transform: scale(0); }
+.selection__thumb { width: var(--size-16); height: var(--size-16); border-radius: 50%; background: var(--color-surface-primary); box-shadow: 0 1px 2px rgb(0 0 0 / 18%); transition: transform 120ms ease; }
+
+.selection:hover .selection__control { border-color: var(--selection-border-hover); }
+.selection--switch:hover .selection__control { background: var(--gray-400); }
+.selection__input:checked + .selection__control,
+.selection[data-indeterminate='true'] .selection__control { border-color: var(--selection-selected); background: var(--selection-selected); }
+.selection__input:checked + .selection__control .selection__mark--check { display: block; }
+.selection[data-indeterminate='true'] .selection__input + .selection__control .selection__mark--check { display: none; }
+.selection[data-indeterminate='true'] .selection__mark--minus { display: block; }
+.selection--radio .selection__input:checked + .selection__control .selection__dot { transform: scale(1); }
+.selection--switch .selection__input:checked + .selection__control { background: var(--selection-selected); }
+.selection--switch .selection__input:checked + .selection__control .selection__thumb { transform: translateX(16px); }
+.selection:hover .selection__input:checked + .selection__control,
+.selection:hover[data-indeterminate='true'] .selection__control { border-color: var(--selection-selected-hover); background: var(--selection-selected-hover); }
+
+.selection__input:focus-visible + .selection__control { outline: 2px solid var(--selection-focus); outline-offset: 2px; }
+.selection[data-error='true'] .selection__control { border-color: var(--selection-error); }
+.selection[data-error='true'] .selection__helper { color: var(--selection-error); }
+.selection[data-error='true'].selection--switch .selection__control { box-shadow: inset 0 0 0 1px var(--selection-error); }
+.selection:has(.selection__input:disabled) { color: var(--selection-text-disabled); cursor: not-allowed; }
+.selection__input:disabled + .selection__control { border-color: var(--color-border-disabled); background: var(--selection-disabled); color: var(--selection-text-disabled); }
+.selection--switch .selection__input:disabled + .selection__control { border: 0; }
+.selection:has(.selection__input:disabled) .selection__helper { color: var(--selection-text-disabled); }
+
+.selection__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .selection__control, .selection__thumb { transition: none; }
+}
